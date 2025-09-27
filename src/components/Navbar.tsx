@@ -1,6 +1,7 @@
 import { Menu, Search, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
 
 interface NavbarProps {
   onMenuClick?: () => void;
@@ -21,9 +22,13 @@ export function Navbar({ onMenuClick }: NavbarProps) {
             <Menu className="h-5 w-5" />
           </Button>
           
-          <h1 className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+          <Link 
+            to="/" 
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+          >
             Starken
-          </h1>
+          </Link>
         </div>
 
         {/* Center - Search */}
