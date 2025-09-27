@@ -1,0 +1,56 @@
+import { Menu, Search, Filter } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+interface NavbarProps {
+  onMenuClick?: () => void;
+}
+
+export function Navbar({ onMenuClick }: NavbarProps) {
+  return (
+    <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+      <div className="flex h-16 items-center justify-between px-4 lg:px-6">
+        {/* Left side */}
+        <div className="flex items-center gap-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onMenuClick}
+            className="hover:bg-accent"
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+          
+          <h1 className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+            Starken
+          </h1>
+        </div>
+
+        {/* Center - Search */}
+        <div className="hidden md:flex flex-1 max-w-2xl mx-8">
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+            <Input
+              placeholder="Search items"
+              className="pl-10 pr-12 bg-card border-border focus:border-primary"
+            />
+            <Button
+              variant="outline-gaming"
+              size="icon"
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 h-7 w-7"
+            >
+              <Filter className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Right side */}
+        <div className="flex items-center gap-2">
+          <Button variant="outline-gaming" className="hidden sm:flex">
+            Connect Wallet
+          </Button>
+        </div>
+      </div>
+    </nav>
+  );
+}
