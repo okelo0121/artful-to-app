@@ -29,7 +29,7 @@ const App = () => {
             
             {/* Main Content */}
             <div className="lg:pl-80">
-              <Navbar onMenuClick={() => setSidebarOpen(true)} />
+              <Navbar onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
               
               <main className="min-h-[calc(100vh-4rem)]">
                 <Routes>
