@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import logo from "@/assets/starken.jpg";
 
 interface NavbarProps {
   onMenuClick?: () => void;
@@ -42,9 +43,9 @@ export function Navbar({ onMenuClick }: NavbarProps) {
           <Link 
             to="/" 
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+            className="hover:opacity-80 transition-opacity"
           >
-            Starken
+            <img src={logo} alt="Starken" className="h-10 w-auto" />
           </Link>
         </div>
 
