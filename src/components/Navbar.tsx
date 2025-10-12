@@ -2,12 +2,29 @@ import { Menu, Search, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
 
 interface NavbarProps {
   onMenuClick?: () => void;
 }
 
 export function Navbar({ onMenuClick }: NavbarProps) {
+  const { toast } = useToast();
+
+  const handleConnectWallet = () => {
+    toast({
+      title: "Connecting Wallet",
+      description: "Please approve the connection in your wallet app.",
+    });
+  };
+
+  const handleFilter = () => {
+    toast({
+      title: "Filters",
+      description: "Filter options coming soon!",
+    });
+  };
+
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="flex h-16 items-center justify-between px-4 lg:px-6">
@@ -42,6 +59,7 @@ export function Navbar({ onMenuClick }: NavbarProps) {
             <Button
               variant="outline-gaming"
               size="icon"
+              onClick={handleFilter}
               className="absolute right-2 top-1/2 transform -translate-y-1/2 h-7 w-7"
             >
               <Filter className="h-4 w-4" />
@@ -51,7 +69,11 @@ export function Navbar({ onMenuClick }: NavbarProps) {
 
         {/* Right side */}
         <div className="flex items-center gap-2">
-          <Button variant="outline-gaming" className="hidden sm:flex">
+          <Button 
+            variant="outline-gaming" 
+            className="hidden sm:flex"
+            onClick={handleConnectWallet}
+          >
             Connect Wallet
           </Button>
         </div>

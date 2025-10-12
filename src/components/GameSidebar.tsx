@@ -4,6 +4,7 @@ import { Store, MessageCircle, Users, User, Wallet, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 interface GameSidebarProps {
   isOpen: boolean;
@@ -18,6 +19,15 @@ const navItems = [
 ];
 
 export function GameSidebar({ isOpen, onClose }: GameSidebarProps) {
+  const { toast } = useToast();
+
+  const handleDisconnect = () => {
+    toast({
+      title: "Wallet Disconnected",
+      description: "Your wallet has been disconnected successfully.",
+    });
+  };
+
   return (
     <>
       {/* Overlay for mobile */}
@@ -101,7 +111,11 @@ export function GameSidebar({ isOpen, onClose }: GameSidebarProps) {
 
         {/* Bottom section */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-sidebar-border">
-          <Button variant="outline-gaming" className="w-full">
+          <Button 
+            variant="outline-gaming" 
+            className="w-full"
+            onClick={handleDisconnect}
+          >
             Disconnect Wallet
           </Button>
         </div>

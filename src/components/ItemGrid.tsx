@@ -1,5 +1,6 @@
 import { ItemCard, type GameItem } from "./ItemCard";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 interface ItemGridProps {
   items: GameItem[];
@@ -8,6 +9,15 @@ interface ItemGridProps {
 }
 
 export function ItemGrid({ items, onViewItem, onViewAll }: ItemGridProps) {
+  const { toast } = useToast();
+
+  const handleLoadMore = () => {
+    toast({
+      title: "Loading More Items",
+      description: "Fetching additional items from the marketplace...",
+    });
+  };
+
   return (
     <section className="space-y-6 animate-fade-in">
       {/* Section Header */}
@@ -41,6 +51,7 @@ export function ItemGrid({ items, onViewItem, onViewAll }: ItemGridProps) {
           variant="outline-gaming"
           size="lg"
           className="px-8"
+          onClick={handleLoadMore}
         >
           Load More Items
         </Button>

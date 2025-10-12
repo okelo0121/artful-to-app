@@ -7,18 +7,32 @@ import { FilterTabs } from "@/components/FilterTabs";
 import { ItemGrid } from "@/components/ItemGrid";
 import { mockItems } from "@/data/mockData";
 import heroBanner from "@/assets/hero-banner.jpg";
+import { useToast } from "@/hooks/use-toast";
 
 export function Marketplace() {
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const { toast } = useToast();
 
   const handleViewItem = (id: string) => {
-    console.log("View item:", id);
-    // Navigate to item detail page
+    toast({
+      title: "Item Details",
+      description: `Opening item ${id}. Item details page coming soon!`,
+    });
   };
 
   const handleViewAll = () => {
-    console.log("View all items");
+    toast({
+      title: "View All Items",
+      description: "Showing all marketplace items...",
+    });
+  };
+
+  const handleMobileFilter = () => {
+    toast({
+      title: "Filters",
+      description: "Filter options coming soon!",
+    });
   };
 
   return (
@@ -60,6 +74,7 @@ export function Marketplace() {
             <Button
               variant="outline-gaming"
               size="icon"
+              onClick={handleMobileFilter}
               className="absolute right-2 top-1/2 transform -translate-y-1/2 h-7 w-7"
             >
               <Filter className="h-4 w-4" />
