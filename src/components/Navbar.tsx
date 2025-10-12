@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
-import logo from "@/assets/starken.jpg";
+import logo from "@/assets/starken-logo.jpg";
 
 interface NavbarProps {
   onMenuClick?: () => void;
