@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import logo from "@/assets/starken-logo.png";
+import { useAuth } from "@/hooks/useAuth";
 
 interface NavbarProps {
   onMenuClick?: () => void;
@@ -11,6 +12,7 @@ interface NavbarProps {
 
 export function Navbar({ onMenuClick }: NavbarProps) {
   const { toast } = useToast();
+  const { user, logout } = useAuth();
 
   const handleConnectWallet = () => {
     toast({
@@ -39,10 +41,10 @@ export function Navbar({ onMenuClick }: NavbarProps) {
           >
             <Menu className="h-5 w-5" />
           </Button>
-          
-          <Link 
-            to="/" 
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="hover:opacity-80 transition-opacity"
           >
             <img src={logo} alt="Starken" className="h-10 w-auto" />
@@ -70,13 +72,38 @@ export function Navbar({ onMenuClick }: NavbarProps) {
 
         {/* Right side */}
         <div className="flex items-center gap-2">
-          <Button 
-            variant="outline-gaming" 
-            className="hidden sm:flex"
-            onClick={handleConnectWallet}
-          >
-            Connect Wallet
-          </Button>
+          {user ? (
+            <>
+              <span className="hidden sm:inline">{user.email}</span>
+              <Button
+                variant="outline-gaming"
+                className="hidden sm:flex"
+                onClick={logout}
+              >
+                Logout
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="outline-gaming"
+                className="hidden sm:flex"
+                onClick={handleConnectWallet}
+              >
+                Connect Wallet
+              </Button>
+              <Link to="/login">
+                <Button variant="outline-gaming" className="hidden sm:flex">
+                  Login
+                </Button>
+              </Link>
+              <Link to="/signup">
+                <Button variant="outline-gaming" className="hidden sm:flex">
+                  Sign Up
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </nav>
